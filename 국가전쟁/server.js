@@ -11,8 +11,8 @@ const io = new Server(server, {
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-const MAP_W = 4000;
-const MAP_H = 2400;
+const MAP_W = 4200;
+const MAP_H = 2500;
 
 const FACTIONS = {
   GER: { name: '독일 제국', color: '#3b82f6' },
@@ -24,46 +24,44 @@ const FACTIONS = {
 
 // 인간 5종 + 기계 3종
 const UNIT_SPECS = {
-  // [인간 5종]
-  WORKER:    { kind: 'HUMAN', costSup: 50,  costSteel: 0,  hp: 70,  armor: 0,  range: 42,  dmg: 7,  speed: 135, fireCd: 0.9,  reloadTime: 0.5, projSpeed: 0,    splash: 0,  air: false },
-  RIFLE:     { kind: 'HUMAN', costSup: 80,  costSteel: 10, hp: 115, armor: 1,  range: 195, dmg: 16, speed: 120, fireCd: 0.65, reloadTime: 0.9, projSpeed: 760,  splash: 0,  air: false },
-  GRENADIER: { kind: 'HUMAN', costSup: 120, costSteel: 25, hp: 140, armor: 2,  range: 175, dmg: 28, speed: 110, fireCd: 1.2,  reloadTime: 1.1, projSpeed: 460,  splash: 55, air: false },
-  SNIPER:    { kind: 'HUMAN', costSup: 150, costSteel: 30, hp: 95,  armor: 1,  range: 350, dmg: 48, speed: 105, fireCd: 1.5,  reloadTime: 1.3, projSpeed: 1100, splash: 0,  air: false },
-  COMMANDO:  { kind: 'HUMAN', costSup: 170, costSteel: 35, hp: 165, armor: 3,  range: 160, dmg: 24, speed: 148, fireCd: 0.42, reloadTime: 0.8, projSpeed: 820,  splash: 0,  air: false },
-  // [기계 3종]
-  TANK:      { kind: 'MECH',  costSup: 220, costSteel: 90,  hp: 400, armor: 8,  range: 240, dmg: 44, speed: 88,  fireCd: 1.3,  reloadTime: 1.1, projSpeed: 620,  splash: 42, air: false },
-  ARTILLERY: { kind: 'MECH',  costSup: 260, costSteel: 120, hp: 185, armor: 4,  range: 460, dmg: 64, speed: 70,  fireCd: 1.9,  reloadTime: 1.5, projSpeed: 480,  splash: 82, air: false },
-  BOMBER:    { kind: 'MECH',  costSup: 300, costSteel: 140, hp: 260, armor: 5,  range: 280, dmg: 72, speed: 175, fireCd: 1.6,  reloadTime: 1.2, projSpeed: 520,  splash: 95, air: true  }
+  WORKER:    { kind: 'HUMAN', costSup: 50,  costSteel: 0,   hp: 75,  armor: 0,  range: 44,  dmg: 8,  speed: 140, fireCd: 0.85, reloadTime: 0.45, projSpeed: 0,    splash: 0,  air: false, clip: 6 },
+  RIFLE:     { kind: 'HUMAN', costSup: 80,  costSteel: 10,  hp: 120, armor: 1,  range: 205, dmg: 17, speed: 122, fireCd: 0.55, reloadTime: 0.85, projSpeed: 820,  splash: 0,  air: false, clip: 14 },
+  GRENADIER: { kind: 'HUMAN', costSup: 120, costSteel: 25,  hp: 145, armor: 2,  range: 185, dmg: 32, speed: 112, fireCd: 1.15, reloadTime: 1.05, projSpeed: 470,  splash: 62, air: false, clip: 4 },
+  SNIPER:    { kind: 'HUMAN', costSup: 150, costSteel: 30,  hp: 95,  armor: 1,  range: 375, dmg: 54, speed: 108, fireCd: 1.45, reloadTime: 1.25, projSpeed: 1200, splash: 0,  air: false, clip: 5 },
+  COMMANDO:  { kind: 'HUMAN', costSup: 170, costSteel: 40,  hp: 170, armor: 3,  range: 170, dmg: 26, speed: 152, fireCd: 0.36, reloadTime: 0.75, projSpeed: 880,  splash: 0,  air: false, clip: 24 },
+  TANK:      { kind: 'MECH',  costSup: 220, costSteel: 95,  hp: 420, armor: 9,  range: 250, dmg: 48, speed: 90,  fireCd: 1.25, reloadTime: 1.05, projSpeed: 660,  splash: 48, air: false, clip: 8 },
+  ARTILLERY: { kind: 'MECH',  costSup: 260, costSteel: 125, hp: 190, armor: 5,  range: 490, dmg: 72, speed: 72,  fireCd: 1.85, reloadTime: 1.45, projSpeed: 500,  splash: 90, air: false, clip: 3 },
+  BOMBER:    { kind: 'MECH',  costSup: 300, costSteel: 150, hp: 270, armor: 6,  range: 295, dmg: 80, speed: 185, fireCd: 1.5,  reloadTime: 1.15, projSpeed: 540,  splash: 105,air: true,  clip: 4 }
 };
 
 const BLD_SPECS = {
-  HQ:       { costSup: 0,   costSteel: 0,   hp: 1800, buildTime: 0,  size: 46 },
-  BARRACKS: { costSup: 140, costSteel: 30,  hp: 750,  buildTime: 6,  size: 34 },
-  FACTORY:  { costSup: 220, costSteel: 80,  hp: 950,  buildTime: 8,  size: 38 },
-  AIRFIELD: { costSup: 250, costSteel: 100, hp: 850,  buildTime: 8,  size: 38 },
-  RESEARCH: { costSup: 180, costSteel: 70,  hp: 700,  buildTime: 7,  size: 34 }
+  HQ:       { costSup: 0,   costSteel: 0,   hp: 1900, buildTime: 0,   size: 48 },
+  BARRACKS: { costSup: 140, costSteel: 30,  hp: 780,  buildTime: 5.5, size: 36 },
+  FACTORY:  { costSup: 220, costSteel: 80,  hp: 980,  buildTime: 7.5, size: 40 },
+  AIRFIELD: { costSup: 250, costSteel: 100, hp: 880,  buildTime: 7.5, size: 40 },
+  RESEARCH: { costSup: 180, costSteel: 70,  hp: 740,  buildTime: 6.5, size: 36 }
 };
 
 const TECH_MAX_LV = 5;
 const TECH_BASE_COST = {
-  GUN:    { sup: 100, steel: 40 },
-  TANK:   { sup: 120, steel: 60 },
-  RANGE:  { sup: 110, steel: 50 },
-  DMG:    { sup: 120, steel: 55 },
-  ARMOR:  { sup: 110, steel: 55 }
+  GUN:   { sup: 100, steel: 40 },
+  TANK:  { sup: 120, steel: 60 },
+  RANGE: { sup: 110, steel: 50 },
+  DMG:   { sup: 120, steel: 55 },
+  ARMOR: { sup: 110, steel: 55 }
 };
 
 function createRoom(id, name, maxPlayers) {
   const resources = [];
-  for (let i = 0; i < 36; i++) {
-    const col = i % 9;
-    const row = Math.floor(i / 9);
+  for (let i = 0; i < 40; i++) {
+    const col = i % 10;
+    const row = Math.floor(i / 10);
     resources.push({
       id: `res_${i}`,
       kind: i % 3 === 2 ? 'STEEL' : 'SUPPLY',
-      x: 340 + col * 415 + (Math.random() * 110 - 55),
-      y: 300 + row * 510 + (Math.random() * 110 - 55),
-      amount: 8000
+      x: 340 + col * 390 + (Math.random() * 110 - 55),
+      y: 300 + row * 520 + (Math.random() * 110 - 55),
+      amount: 9000
     });
   }
   return {
@@ -75,13 +73,14 @@ function createRoom(id, name, maxPlayers) {
     buildings: {},
     resources,
     projectiles: [],
-    particles: []
+    particles: [],
+    shockwaves: []
   };
 }
 
 const rooms = {
   'world-1': createRoom('world-1', '🌍 [세계 전장 1] 유라시아·대서양 총력전', 12),
-  'world-2': createRoom('world-2', '🌐 [세계 전장 2] 다극 패권 대전 (고속 교전)', 12),
+  'world-2': createRoom('world-2', '🌐 [세계 전장 2] 다극 패권 대전', 12),
   'world-3': createRoom('world-3', '🗺️ [세계 전장 3] 대륙간 보급로 쟁탈전', 10)
 };
 
@@ -92,17 +91,17 @@ function getUnitStats(u, player) {
   const base = UNIT_SPECS[u.type];
   const techs = (player && player.techs) || { GUN: 0, TANK: 0, RANGE: 0, DMG: 0, ARMOR: 0 };
 
-  let dmg = base.dmg * (1 + techs.DMG * 0.14);
-  let range = base.range + techs.RANGE * 22;
+  let dmg = base.dmg * (1 + techs.DMG * 0.15);
+  let range = base.range + techs.RANGE * 24;
   let armor = base.armor + techs.ARMOR * 2;
   let speed = base.speed;
 
   if (base.kind === 'HUMAN' && techs.GUN > 0) {
-    dmg *= 1 + techs.GUN * 0.12;
+    dmg *= 1 + techs.GUN * 0.13;
     speed *= 1 + techs.GUN * 0.04;
   }
   if (base.kind === 'MECH' && techs.TANK > 0) {
-    dmg *= 1 + techs.TANK * 0.13;
+    dmg *= 1 + techs.TANK * 0.14;
     armor += techs.TANK * 2;
   }
 
@@ -127,22 +126,34 @@ function spawnParticles(room, x, y, count, color, speedMax, life, size) {
       color,
       life: life * (0.6 + Math.random() * 0.6),
       maxLife: life,
-      size: size * (0.6 + Math.random() * 0.8)
+      size: size * (0.65 + Math.random() * 0.75)
     });
   }
+}
+
+function spawnShockwave(room, x, y, maxRadius, color) {
+  room.shockwaves.push({
+    x,
+    y,
+    radius: 6,
+    maxRadius,
+    color,
+    life: 0.35,
+    maxLife: 0.35
+  });
 }
 
 function spawnPlayerBase(room, socketId, nickname, factionKey) {
   const faction = FACTIONS[factionKey] || FACTIONS.GER;
   const existingHq = Object.values(room.buildings).filter(b => b.type === 'HQ');
 
-  let bestX = 600 + Math.random() * (MAP_W - 1200);
-  let bestY = 450 + Math.random() * (MAP_H - 900);
+  let bestX = 650 + Math.random() * (MAP_W - 1300);
+  let bestY = 480 + Math.random() * (MAP_H - 960);
   let bestScore = -1;
 
   for (let attempt = 0; attempt < 30; attempt++) {
-    const cx = 450 + Math.random() * (MAP_W - 900);
-    const cy = 380 + Math.random() * (MAP_H - 760);
+    const cx = 480 + Math.random() * (MAP_W - 960);
+    const cy = 400 + Math.random() * (MAP_H - 800);
     let minD = Infinity;
     for (const hq of existingHq) {
       minD = Math.min(minD, Math.hypot(hq.x - cx, hq.y - cy));
@@ -160,8 +171,8 @@ function spawnPlayerBase(room, socketId, nickname, factionKey) {
     faction: factionKey,
     factionName: faction.name,
     color: faction.color,
-    supplies: 450,
-    steel: 150,
+    supplies: 500,
+    steel: 180,
     techs: { GUN: 0, TANK: 0, RANGE: 0, DMG: 0, ARMOR: 0 }
   };
 
@@ -183,7 +194,7 @@ function spawnPlayerBase(room, socketId, nickname, factionKey) {
     id: barId,
     ownerId: socketId,
     type: 'BARRACKS',
-    x: bestX + 125,
+    x: bestX + 130,
     y: bestY - 40,
     hp: BLD_SPECS.BARRACKS.hp,
     maxHp: BLD_SPECS.BARRACKS.hp,
@@ -196,7 +207,7 @@ function spawnPlayerBase(room, socketId, nickname, factionKey) {
     id: resId,
     ownerId: socketId,
     type: 'RESEARCH',
-    x: bestX - 125,
+    x: bestX - 130,
     y: bestY - 40,
     hp: BLD_SPECS.RESEARCH.hp,
     maxHp: BLD_SPECS.RESEARCH.hp,
@@ -209,12 +220,12 @@ function spawnPlayerBase(room, socketId, nickname, factionKey) {
     const spec = UNIT_SPECS.WORKER;
     room.units[id] = {
       id, ownerId: socketId, type: 'WORKER',
-      x: bestX + (i - 1) * 38, y: bestY + 80,
-      tx: bestX + (i - 1) * 38, ty: bestY + 80,
+      x: bestX + (i - 1) * 38, y: bestY + 82,
+      tx: bestX + (i - 1) * 38, ty: bestY + 82,
       angle: Math.PI / 2, walkPhase: Math.random() * 6,
-      recoil: 0, reloadTimer: 0, muzzleFlash: 0,
+      recoil: 0, reloadTimer: 0, maxReload: 1, muzzleFlash: 0,
       hp: spec.hp, maxHp: spec.hp,
-      cooldown: 0, ammo: 6, maxAmmo: 6,
+      cooldown: 0, ammo: spec.clip, maxAmmo: spec.clip,
       cargo: 0, cargoKind: 'SUPPLY',
       state: 'IDLE', targetResId: null, targetId: null, targetBldId: null
     };
@@ -225,12 +236,12 @@ function spawnPlayerBase(room, socketId, nickname, factionKey) {
     const spec = UNIT_SPECS.RIFLE;
     room.units[id] = {
       id, ownerId: socketId, type: 'RIFLE',
-      x: bestX + (i - 1.5) * 34, y: bestY + 120,
-      tx: bestX + (i - 1.5) * 34, ty: bestY + 120,
+      x: bestX + (i - 1.5) * 36, y: bestY + 124,
+      tx: bestX + (i - 1.5) * 36, ty: bestY + 124,
       angle: 0, walkPhase: Math.random() * 6,
-      recoil: 0, reloadTimer: 0, muzzleFlash: 0,
+      recoil: 0, reloadTimer: 0, maxReload: 1, muzzleFlash: 0,
       hp: spec.hp, maxHp: spec.hp,
-      cooldown: 0, ammo: 12, maxAmmo: 12,
+      cooldown: 0, ammo: spec.clip, maxAmmo: spec.clip,
       cargo: 0, cargoKind: 'SUPPLY',
       state: 'IDLE', targetResId: null, targetId: null, targetBldId: null
     };
@@ -254,9 +265,10 @@ function applyDamage(room, targetId, rawDmg, attackerOwnerId) {
     const tStats = getUnitStats(unit, targetOwner);
     const finalDmg = Math.max(3, Math.round(rawDmg - tStats.armor * 0.5));
     unit.hp -= finalDmg;
-    spawnParticles(room, unit.x, unit.y, 4, '#ef4444', 90, 0.3, 3);
+    spawnParticles(room, unit.x, unit.y, 5, '#ef4444', 100, 0.32, 3.2);
     if (unit.hp <= 0) {
-      spawnParticles(room, unit.x, unit.y, 14, '#f97316', 160, 0.55, 4.5);
+      spawnParticles(room, unit.x, unit.y, 18, '#f97316', 180, 0.6, 4.8);
+      spawnShockwave(room, unit.x, unit.y, 28, '#fb923c');
       delete room.units[targetId];
     }
     return;
@@ -264,9 +276,10 @@ function applyDamage(room, targetId, rawDmg, attackerOwnerId) {
   const bld = room.buildings[targetId];
   if (bld && bld.ownerId !== attackerOwnerId) {
     bld.hp -= Math.max(4, Math.round(rawDmg));
-    spawnParticles(room, bld.x + (Math.random() - 0.5) * 30, bld.y + (Math.random() - 0.5) * 30, 5, '#fbbf24', 100, 0.35, 3.5);
+    spawnParticles(room, bld.x + (Math.random() - 0.5) * 32, bld.y + (Math.random() - 0.5) * 32, 6, '#fbbf24', 110, 0.38, 3.6);
     if (bld.hp <= 0) {
-      spawnParticles(room, bld.x, bld.y, 26, '#ef4444', 220, 0.8, 6);
+      spawnParticles(room, bld.x, bld.y, 32, '#ef4444', 240, 0.85, 6.5);
+      spawnShockwave(room, bld.x, bld.y, 75, '#f87171');
       const deadOwner = bld.ownerId;
       delete room.buildings[targetId];
       if (bld.type === 'HQ' && room.players[deadOwner]) {
@@ -281,8 +294,9 @@ function applyDamage(room, targetId, rawDmg, attackerOwnerId) {
 }
 
 function applySplashDamage(room, x, y, radius, rawDmg, attackerOwnerId) {
-  spawnParticles(room, x, y, 18, '#fb923c', 190, 0.55, 5);
-  spawnParticles(room, x, y, 10, '#fef08a', 120, 0.35, 3);
+  spawnParticles(room, x, y, 22, '#fb923c', 210, 0.6, 5.2);
+  spawnParticles(room, x, y, 12, '#fef08a', 130, 0.38, 3.2);
+  spawnShockwave(room, x, y, radius, '#fb923c');
 
   for (const uid in room.units) {
     const u = room.units[uid];
@@ -345,9 +359,9 @@ io.on('connection', (socket) => {
       const u = room.units[uid];
       if (u && u.ownerId === socket.id) {
         const angle = (idx / Math.max(1, unitIds.length)) * Math.PI * 2;
-        const spread = unitIds.length > 1 ? Math.min(110, 20 + unitIds.length * 4) : 0;
-        u.tx = Math.max(50, Math.min(MAP_W - 50, x + Math.cos(angle) * spread));
-        u.ty = Math.max(50, Math.min(MAP_H - 50, y + Math.sin(angle) * spread));
+        const spread = unitIds.length > 1 ? Math.min(115, 22 + unitIds.length * 4) : 0;
+        u.tx = Math.max(60, Math.min(MAP_W - 60, x + Math.cos(angle) * spread));
+        u.ty = Math.max(60, Math.min(MAP_H - 60, y + Math.sin(angle) * spread));
         u.targetId = null;
         u.targetResId = null;
         u.targetBldId = null;
@@ -389,7 +403,6 @@ io.on('connection', (socket) => {
     });
   });
 
-  // 공병이 건설 현장으로 이동해 건물을 짓도록 설계
   socket.on('startConstruct', ({ type, x, y, builderIds }) => {
     const room = rooms[currentRoomId];
     if (!room) return;
@@ -420,7 +433,6 @@ io.on('connection', (socket) => {
       buildProgress: 0.1
     };
 
-    // 선택한 공병이 있으면 해당 건설 현장으로 파견, 없으면 가장 가까운 내 공병 파견
     let workers = Array.isArray(builderIds)
       ? builderIds.map(id => room.units[id]).filter(u => u && u.ownerId === socket.id && u.type === 'WORKER')
       : [];
@@ -437,7 +449,7 @@ io.on('connection', (socket) => {
       w.targetResId = null;
       w.targetId = null;
       w.tx = bx;
-      w.ty = by + 32;
+      w.ty = by + 36;
     });
   });
 
@@ -496,7 +508,7 @@ io.on('connection', (socket) => {
 
     const id = nextId('u');
     const ox = (Math.random() - 0.5) * 80;
-    const oy = 56 + Math.random() * 24;
+    const oy = 58 + Math.random() * 24;
 
     room.units[id] = {
       id,
@@ -510,12 +522,13 @@ io.on('connection', (socket) => {
       walkPhase: 0,
       recoil: 0,
       reloadTimer: 0,
+      maxReload: 1,
       muzzleFlash: 0,
       hp: spec.hp,
       maxHp: spec.hp,
       cooldown: 0,
-      ammo: type === 'COMMANDO' ? 24 : (type === 'SNIPER' ? 5 : 10),
-      maxAmmo: type === 'COMMANDO' ? 24 : (type === 'SNIPER' ? 5 : 10),
+      ammo: spec.clip,
+      maxAmmo: spec.clip,
       cargo: 0,
       cargoKind: 'SUPPLY',
       state: 'IDLE',
@@ -543,7 +556,17 @@ setInterval(() => {
     const room = rooms[roomId];
     if (Object.keys(room.players).length === 0) continue;
 
-    // 파티클 업데이트
+    for (let i = room.shockwaves.length - 1; i >= 0; i--) {
+      const sw = room.shockwaves[i];
+      sw.life -= DT;
+      if (sw.life <= 0) {
+        room.shockwaves.splice(i, 1);
+        continue;
+      }
+      const prog = 1 - sw.life / sw.maxLife;
+      sw.radius = 8 + (sw.maxRadius - 8) * prog;
+    }
+
     for (let i = room.particles.length - 1; i >= 0; i--) {
       const pt = room.particles[i];
       pt.life -= DT;
@@ -557,7 +580,6 @@ setInterval(() => {
       pt.vy *= 0.92;
     }
 
-    // 투사체 업데이트
     for (let i = room.projectiles.length - 1; i >= 0; i--) {
       const p = room.projectiles[i];
       p.life -= DT;
@@ -580,7 +602,7 @@ setInterval(() => {
       const step = p.speed * DT;
 
       if (p.type === 'ARTILLERY' || p.type === 'GRENADIER' || p.type === 'BOMBER') {
-        spawnParticles(room, p.x, p.y, 1, 'rgba(203,213,225,0.65)', 25, 0.25, 2.5);
+        spawnParticles(room, p.x, p.y, 1, 'rgba(226,232,240,0.7)', 28, 0.25, 2.6);
       }
 
       if (dist <= step + 8) {
@@ -588,7 +610,7 @@ setInterval(() => {
           applySplashDamage(room, p.tx, p.ty, p.splash, p.dmg, p.ownerId);
         } else {
           if (p.targetId) applyDamage(room, p.targetId, p.dmg, p.ownerId);
-          spawnParticles(room, p.tx, p.ty, 5, '#fef08a', 95, 0.2, 2.5);
+          spawnParticles(room, p.tx, p.ty, 6, '#fef08a', 100, 0.22, 2.8);
         }
         room.projectiles.splice(i, 1);
       } else {
@@ -597,7 +619,6 @@ setInterval(() => {
       }
     }
 
-    // 유닛 업데이트
     for (const uid in room.units) {
       const u = room.units[uid];
       if (!u) continue;
@@ -605,10 +626,9 @@ setInterval(() => {
       const stats = getUnitStats(u, owner);
 
       if (u.cooldown > 0) u.cooldown -= DT;
-      if (u.recoil > 0) u.recoil = Math.max(0, u.recoil - DT * 4);
-      if (u.muzzleFlash > 0) u.muzzleFlash = Math.max(0, u.muzzleFlash - DT * 8);
+      if (u.recoil > 0) u.recoil = Math.max(0, u.recoil - DT * 4.2);
+      if (u.muzzleFlash > 0) u.muzzleFlash = Math.max(0, u.muzzleFlash - DT * 9);
 
-      // 장전 모션 타이머
       if (u.reloadTimer > 0) {
         u.reloadTimer -= DT;
         if (u.reloadTimer <= 0) {
@@ -616,7 +636,6 @@ setInterval(() => {
         }
       }
 
-      // 공병 건설 루프
       if (u.type === 'WORKER' && u.state === 'BUILD') {
         const bld = room.buildings[u.targetBldId];
         if (!bld || bld.built) {
@@ -624,20 +643,20 @@ setInterval(() => {
           u.targetBldId = null;
         } else {
           const dist = Math.hypot(bld.x - u.x, bld.y - u.y);
-          if (dist > 56) {
+          if (dist > 58) {
             u.tx = bld.x;
-            u.ty = bld.y + 34;
+            u.ty = bld.y + 36;
           } else {
             u.tx = u.x;
             u.ty = u.y;
             u.angle = Math.atan2(bld.y - u.y, bld.x - u.x);
-            u.walkPhase += DT * 12;
+            u.walkPhase += DT * 14;
             const bSpec = BLD_SPECS[bld.type];
             const rate = DT / Math.max(2, bSpec.buildTime || 6);
             bld.buildProgress = Math.min(1, (bld.buildProgress || 0) + rate);
             bld.hp = Math.min(bld.maxHp, Math.round(bld.maxHp * bld.buildProgress));
-            if (Math.random() < 0.35) {
-              spawnParticles(room, bld.x + (Math.random() - 0.5) * 28, bld.y + (Math.random() - 0.5) * 28, 1, '#facc15', 60, 0.25, 2.5);
+            if (Math.random() < 0.4) {
+              spawnParticles(room, bld.x + (Math.random() - 0.5) * 30, bld.y + (Math.random() - 0.5) * 30, 1, '#facc15', 70, 0.25, 2.6);
             }
             if (bld.buildProgress >= 1) {
               bld.built = true;
@@ -649,7 +668,6 @@ setInterval(() => {
         }
       }
 
-      // 공병 자원 채취 루프
       if (u.type === 'WORKER' && (u.state === 'GATHER' || u.state === 'RETURN')) {
         const hq = Object.values(room.buildings).find(b => b.ownerId === u.ownerId && b.type === 'HQ' && b.built);
         const res = room.resources.find(r => r.id === u.targetResId);
@@ -663,7 +681,7 @@ setInterval(() => {
             u.tx = u.x;
             u.ty = u.y;
             u.angle = Math.atan2(res.y - u.y, res.x - u.x);
-            u.walkPhase += DT * 10;
+            u.walkPhase += DT * 11;
             const mined = Math.min(25, res.amount);
             res.amount -= mined;
             u.cargo = mined;
@@ -672,7 +690,7 @@ setInterval(() => {
           }
         } else if (u.state === 'RETURN' && hq) {
           const dist = Math.hypot(hq.x - u.x, hq.y - u.y);
-          if (dist > 66) {
+          if (dist > 68) {
             u.tx = hq.x;
             u.ty = hq.y;
           } else {
@@ -686,12 +704,11 @@ setInterval(() => {
         }
       }
 
-      // 전투 타겟 추적 및 발사
       let target = room.units[u.targetId] || room.buildings[u.targetId];
       if (target && target.ownerId === u.ownerId) target = null;
 
       if (!target && u.type !== 'WORKER') {
-        let minDist = stats.range + 70;
+        let minDist = stats.range + 75;
         for (const eid in room.units) {
           const enemy = room.units[eid];
           if (enemy.ownerId !== u.ownerId) {
@@ -734,11 +751,12 @@ setInterval(() => {
             u.ammo -= 1;
             if (u.ammo <= 0) {
               u.reloadTimer = stats.reloadTime;
+              u.maxReload = stats.reloadTime;
             }
 
             const muzzleX = u.x + Math.cos(u.angle) * 16;
             const muzzleY = u.y + Math.sin(u.angle) * 16;
-            spawnParticles(room, muzzleX, muzzleY, 4, '#fde047', 85, 0.14, 3);
+            spawnParticles(room, muzzleX, muzzleY, 4, '#fde047', 90, 0.14, 3);
 
             if (stats.projSpeed > 0) {
               const colorMap = {
@@ -772,13 +790,12 @@ setInterval(() => {
         }
       }
 
-      // 이동 및 걷기 모션 위상 갱신
       const dx = u.tx - u.x;
       const dy = u.ty - u.y;
       const dist = Math.hypot(dx, dy);
       if (dist > 3) {
         if (!target) u.angle = Math.atan2(dy, dx);
-        u.walkPhase += DT * (stats.speed * 0.12);
+        u.walkPhase += DT * (stats.speed * 0.13);
         u.x += (dx / dist) * stats.speed * DT;
         u.y += (dy / dist) * stats.speed * DT;
       }
@@ -790,7 +807,8 @@ setInterval(() => {
       buildings: room.buildings,
       resources: room.resources,
       projectiles: room.projectiles,
-      particles: room.particles
+      particles: room.particles,
+      shockwaves: room.shockwaves
     });
   }
 }, 1000 / TICK_RATE);
