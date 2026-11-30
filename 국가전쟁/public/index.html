@@ -5,80 +5,79 @@
   <title>WORLD FRONT RTS - 고퀄리티 세계 대전</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
-    body { background: #07111b; color: #e2e8f0; font-family: 'Malgun Gothic', sans-serif; overflow: hidden; }
+    body { background: #06101a; color: #e2e8f0; font-family: 'Malgun Gothic', sans-serif; overflow: hidden; }
 
-    /* 서버 선택 로비 */
+    /* 로비 */
     #lobby {
       position: fixed; inset: 0;
-      background: radial-gradient(circle at 50% 20%, #1e3a5f 0%, #07111b 75%);
+      background: radial-gradient(circle at 50% 18%, #1d3b5c 0%, #06101a 78%);
       display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100;
     }
     .lobby-box {
-      background: rgba(15, 23, 42, 0.94); border: 1px solid #334155; border-radius: 14px;
-      padding: 30px; width: 580px; box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+      background: rgba(13, 22, 36, 0.95); border: 1px solid #334155; border-radius: 14px;
+      padding: 30px; width: 580px; box-shadow: 0 24px 60px rgba(0,0,0,0.8);
     }
     h1 { text-align: center; color: #fbbf24; margin-bottom: 6px; letter-spacing: 1.5px; }
     .subtitle { text-align: center; font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
     .form-row { display: flex; gap: 10px; margin-bottom: 16px; }
     input, select {
-      flex: 1; padding: 10px 12px; background: #090f1a; border: 1px solid #475569;
+      flex: 1; padding: 10px 12px; background: #08111e; border: 1px solid #475569;
       color: #fff; border-radius: 7px; font-size: 14px;
     }
     .server-list { display: flex; flex-direction: column; gap: 10px; }
     .server-item {
       display: flex; justify-content: space-between; align-items: center;
-      background: #1e293b; padding: 14px 16px; border-radius: 8px; border: 1px solid #334155;
+      background: #172336; padding: 14px 16px; border-radius: 8px; border: 1px solid #2d3f59;
     }
     .server-item:hover { border-color: #fbbf24; }
     .join-btn {
       background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; border: none;
       padding: 9px 16px; border-radius: 6px; font-weight: bold; cursor: pointer;
     }
-    .join-btn:hover { filter: brightness(1.15); }
 
-    /* 인게임 HUD */
+    /* HUD */
     #hud { display: none; position: fixed; inset: 0; pointer-events: none; }
     #top-bar {
       position: absolute; top: 0; left: 0; right: 0; height: 46px;
-      background: rgba(9, 15, 26, 0.92); border-bottom: 1px solid #1e293b;
+      background: rgba(8, 15, 25, 0.92); border-bottom: 1px solid #1e293b;
       display: flex; align-items: center; justify-content: space-between; padding: 0 18px;
       pointer-events: auto; backdrop-filter: blur(6px);
     }
     .res-pill {
-      background: rgba(30, 41, 59, 0.9); border: 1px solid #475569;
+      background: rgba(23, 35, 54, 0.95); border: 1px solid #475569;
       padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: bold;
     }
     #notice-banner {
       position: absolute; top: 54px; left: 50%; transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.9); border: 1px solid #f59e0b; color: #fde68a;
+      background: rgba(13, 22, 36, 0.92); border: 1px solid #f59e0b; color: #fde68a;
       padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: bold;
     }
 
-    /* 건물별 고유 인터페이스 패널 */
+    /* 건물 고유 인터페이스 */
     #building-ui {
-      position: absolute; bottom: 14px; left: 14px; width: 390px;
-      background: rgba(10, 17, 28, 0.94); border: 1px solid #334155;
+      position: absolute; bottom: 14px; left: 14px; width: 410px;
+      background: rgba(9, 16, 28, 0.95); border: 1px solid #334155;
       border-radius: 10px; padding: 12px; pointer-events: auto; backdrop-filter: blur(8px);
     }
     .ui-header {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
       border-bottom: 1px solid #1e293b; padding-bottom: 8px; margin-bottom: 10px;
     }
-    .ui-title { font-size: 13px; font-weight: bold; color: #fbbf24; }
-    .tab-bar { display: flex; gap: 6px; }
+    .ui-title { font-size: 12px; font-weight: bold; color: #fbbf24; white-space: nowrap; }
+    .tab-bar { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
     .tab-btn {
-      background: #1e293b; border: 1px solid #334155; color: #cbd5e1;
-      padding: 4px 8px; border-radius: 5px; font-size: 11px; cursor: pointer;
+      background: #172336; border: 1px solid #2d3f59; color: #cbd5e1;
+      padding: 3px 7px; border-radius: 5px; font-size: 10px; cursor: pointer;
     }
     .tab-btn.active { background: #2563eb; border-color: #60a5fa; color: #fff; font-weight: bold; }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
     .card-btn {
-      background: #162032; border: 1px solid #2c3e58; color: #f8fafc;
+      background: #142033; border: 1px solid #2a3d58; color: #f8fafc;
       border-radius: 6px; padding: 8px 6px; cursor: pointer; text-align: center; font-size: 11px;
     }
-    .card-btn:hover { border-color: #fbbf24; background: #1e2d45; }
+    .card-btn:hover { border-color: #fbbf24; background: #1c2e48; }
     .card-btn.armed { background: #78350f; border-color: #fbbf24; }
     .card-btn .sub { display: block; color: #94a3b8; font-size: 10px; margin-top: 3px; }
     .card-btn .cost { display: block; color: #fbbf24; font-weight: bold; font-size: 10px; margin-top: 2px; }
@@ -86,11 +85,11 @@
     /* 아군 전용 미니맵 */
     #minimap-wrap {
       position: absolute; bottom: 14px; right: 14px;
-      background: rgba(10, 17, 28, 0.95); border: 2px solid #3b82f6;
+      background: rgba(9, 16, 28, 0.95); border: 2px solid #3b82f6;
       border-radius: 10px; padding: 8px; pointer-events: auto;
     }
     #minimap-title { font-size: 11px; color: #93c5fd; font-weight: bold; text-align: center; margin-bottom: 5px; }
-    #minimap { display: block; background: #061322; border: 1px solid #1e3a5f; border-radius: 4px; cursor: pointer; }
+    #minimap { display: block; background: #05111e; border: 1px solid #1e3a5f; border-radius: 4px; cursor: pointer; }
 
     canvas#gameCanvas { display: block; cursor: crosshair; }
   </style>
@@ -126,12 +125,12 @@
     </div>
 
     <div id="notice-banner">
-      좌클릭 드래그: 부대 선택 | 건물 클릭: 해당 건물 인터페이스 열기 | 우클릭: 이동/채취/공격 | WASD: 카메라
+      좌클릭 드래그: 부대 선택 | 건물 클릭: 건물 UI 전환 | 우클릭: 이동/채취/공격 | WASD: 카메라
     </div>
 
     <div id="building-ui">
       <div class="ui-header">
-        <div class="ui-title" id="bui-title">🏛️ 사령부 인터페이스</div>
+        <div class="ui-title" id="bui-title">🏛️ 사령부</div>
         <div class="tab-bar">
           <button class="tab-btn active" id="tab-HQ" onclick="openBuildingUI('HQ')">사령부</button>
           <button class="tab-btn" id="tab-BARRACKS" onclick="openBuildingUI('BARRACKS')">병영</button>
@@ -145,7 +144,7 @@
 
     <div id="minimap-wrap">
       <div id="minimap-title">🗺️ 아군 전술 미니맵 (아군 전용)</div>
-      <canvas id="minimap" width="236" height="142"></canvas>
+      <canvas id="minimap" width="240" height="142"></canvas>
     </div>
   </div>
 
@@ -160,8 +159,8 @@
     const mctx = miniCanvas.getContext('2d');
 
     const UNIT_RANGE_VIEW = {
-      WORKER: 42, RIFLE: 195, GRENADIER: 175, SNIPER: 350, COMMANDO: 160,
-      TANK: 240, ARTILLERY: 460, BOMBER: 280
+      WORKER: 44, RIFLE: 205, GRENADIER: 185, SNIPER: 375, COMMANDO: 170,
+      TANK: 250, ARTILLERY: 490, BOMBER: 295
     };
 
     const TECH_META = {
@@ -172,41 +171,63 @@
       ARMOR: { name: '방탄·방어력 증강', sup: 110, steel: 55 }
     };
 
+    // 세계 주요 거점·도시 좌표 (세계지도 시각 디테일)
+    const WORLD_CITIES = [
+      { name: '뉴욕', x: 960, y: 690 },
+      { name: '멕시코시티', x: 740, y: 980 },
+      { name: '리우데자네이루', x: 1190, y: 1580 },
+      { name: '런던', x: 1680, y: 660 },
+      { name: '파리', x: 1760, y: 760 },
+      { name: '베를린', x: 1920, y: 690 },
+      { name: '로마', x: 1920, y: 880 },
+      { name: '카이로', x: 2150, y: 1040 },
+      { name: '요하네스버그', x: 2060, y: 1840 },
+      { name: '모스크바', x: 2380, y: 620 },
+      { name: '뭄바이', x: 2780, y: 1160 },
+      { name: '베이징', x: 3320, y: 860 },
+      { name: '도쿄', x: 3680, y: 840 },
+      { name: '자카르타', x: 3220, y: 1460 },
+      { name: '시드니', x: 3580, y: 1880 }
+    ];
+
+    // 세밀한 세계 대륙/반도/군도 폴리곤
+    const WORLD_LANDMASSES = [
+      // 알래스카 & 북아메리카
+      [[180, 320], [420, 280], [720, 220], [1040, 300], [1140, 480], [1010, 740], [840, 920], [780, 1060], [640, 980], [440, 760], [260, 540]],
+      // 그린란드
+      [[1160, 140], [1440, 120], [1480, 340], [1240, 390]],
+      // 남아메리카
+      [[880, 1120], [1160, 1210], [1340, 1480], [1160, 1940], [970, 2240], [880, 1820], [820, 1380]],
+      // 아이슬란드 & 영국
+      [[1540, 430], [1630, 420], [1620, 480], [1540, 470]],
+      [[1610, 560], [1730, 540], [1740, 700], [1610, 710]],
+      // 유럽 (스칸디나비아, 이베리아, 중부유럽, 이탈리아, 발칸)
+      [[1750, 320], [2120, 240], [2290, 420], [2250, 820], [2020, 910], [1930, 1020], [1860, 880], [1690, 920], [1630, 760]],
+      // 아프리카 & 마다가스카르
+      [[1690, 1020], [2150, 1000], [2420, 1280], [2280, 1860], [2030, 2120], [1890, 1780], [1640, 1420]],
+      [[2420, 1680], [2500, 1720], [2440, 1940], [2370, 1900]],
+      // 아시아 (중동, 중앙아시아, 시베리아, 인도, 동아시아)
+      [[2290, 380], [3260, 240], [3820, 360], [3920, 820], [3540, 1140], [3240, 1210], [3020, 1520], [2840, 1240], [2480, 1100], [2290, 910]],
+      // 일본 & 필리핀
+      [[3640, 720], [3810, 660], [3840, 920], [3670, 940]],
+      [[3460, 1220], [3550, 1280], [3500, 1440], [3420, 1380]],
+      // 동남아/인도네시아
+      [[3120, 1310], [3360, 1390], [3580, 1580], [3240, 1620]],
+      // 호주 & 뉴질랜드
+      [[3220, 1700], [3740, 1680], [3800, 2060], [3280, 2100]],
+      [[3890, 2040], [3990, 2160], [3910, 2260]]
+    ];
+
     let myId = null;
-    let mapW = 4000, mapH = 2400;
+    let mapW = 4200, mapH = 2500;
     let cam = { x: 0, y: 0 };
-    let gameState = { players: {}, units: {}, buildings: {}, resources: [], projectiles: [], particles: [] };
+    let gameState = { players: {}, units: {}, buildings: {}, resources: [], projectiles: [], particles: [], shockwaves: [] };
     let selectedIds = new Set();
     let dragStart = null, dragEnd = null;
     let pendingBuildType = null;
     let activeBldTab = 'HQ';
     let cameraCentered = false;
     const keys = {};
-
-    // 더 리얼한 세계 대륙/반도/섬 폴리곤 데이터
-    const WORLD_LANDMASSES = [
-      // 북아메리카
-      [[260, 260], [640, 210], [960, 290], [1040, 520], [860, 760], [740, 960], [560, 860], [340, 620], [220, 440]],
-      // 그린란드
-      [[1080, 140], [1340, 120], [1380, 320], [1160, 360]],
-      // 남아메리카
-      [[820, 1040], [1120, 1140], [1260, 1420], [1080, 1880], [920, 2140], [820, 1740], [760, 1340]],
-      // 영국 & 아일랜드
-      [[1540, 480], [1660, 460], [1680, 620], [1560, 630]],
-      // 유럽 (이베리아, 이탈리아, 스칸디나비아, 중부유럽)
-      [[1680, 320], [2020, 250], [2220, 380], [2180, 760], [1940, 840], [1840, 960], [1780, 840], [1620, 880], [1560, 720]],
-      // 아프리카
-      [[1620, 980], [2060, 960], [2340, 1240], [2220, 1780], [1980, 2040], [1840, 1720], [1580, 1360]],
-      // 아시아 (중동, 인도, 동아시아, 시베리아)
-      [[2220, 360], [3180, 240], [3680, 340], [3760, 760], [3420, 1080], [3120, 1140], [2940, 1440], [2780, 1180], [2420, 1040], [2220, 860]],
-      // 일본 열도
-      [[3520, 680], [3680, 620], [3720, 860], [3560, 880]],
-      // 동남아 & 인도네시아
-      [[3040, 1240], [3260, 1320], [3480, 1520], [3180, 1560]],
-      // 호주 & 뉴질랜드
-      [[3120, 1640], [3620, 1620], [3680, 1980], [3180, 2020]],
-      [[3760, 1960], [3860, 2080], [3780, 2180]]
-    ];
 
     function resize() {
       const dpr = window.devicePixelRatio || 1;
@@ -277,45 +298,45 @@
       const techs = (me && me.techs) || { GUN: 0, TANK: 0, RANGE: 0, DMG: 0, ARMOR: 0 };
 
       if (activeBldTab === 'HQ') {
-        title.innerText = '🏛️ 사령부 — 공병 징집 & 기지 건설 배치';
+        title.innerText = '🏛️ 사령부 — 공병 & 건설';
         body.innerHTML = `
           <div class="grid-2" style="margin-bottom:8px;">
             <button class="card-btn" onclick="train('WORKER')">🛠️ 공병 (인간)<span class="sub">채취·건물건설</span><span class="cost">보급 50</span></button>
             <button class="card-btn ${pendingBuildType === 'RESEARCH' ? 'armed' : ''}" onclick="armBuild('RESEARCH')">🔬 연구소 건설<span class="sub">5단계 기술 연구</span><span class="cost">보급 180 · 강철 70</span></button>
           </div>
           <div class="grid-3">
-            <button class="card-btn ${pendingBuildType === 'BARRACKS' ? 'armed' : ''}" onclick="armBuild('BARRACKS')">🪖 병영 건설<span class="sub">보병 4종 생산</span><span class="cost">보급 140 · 강철 30</span></button>
-            <button class="card-btn ${pendingBuildType === 'FACTORY' ? 'armed' : ''}" onclick="armBuild('FACTORY')">🛡️ 군수공장 건설<span class="sub">전차·야포 생산</span><span class="cost">보급 220 · 강철 80</span></button>
+            <button class="card-btn ${pendingBuildType === 'BARRACKS' ? 'armed' : ''}" onclick="armBuild('BARRACKS')">🪖 병영 건설<span class="sub">인간 4종 생산</span><span class="cost">보급 140 · 강철 30</span></button>
+            <button class="card-btn ${pendingBuildType === 'FACTORY' ? 'armed' : ''}" onclick="armBuild('FACTORY')">🛡️ 군수공장 건설<span class="sub">전차·자주포</span><span class="cost">보급 220 · 강철 80</span></button>
             <button class="card-btn ${pendingBuildType === 'AIRFIELD' ? 'armed' : ''}" onclick="armBuild('AIRFIELD')">✈️ 비행장 건설<span class="sub">폭격기 생산</span><span class="cost">보급 250 · 강철 100</span></button>
           </div>
         `;
       } else if (activeBldTab === 'BARRACKS') {
-        title.innerText = '🪖 병영 — 인간 전투병 4종 생산';
+        title.innerText = '🪖 병영 — 인간 4종';
         body.innerHTML = `
           <div class="grid-2">
-            <button class="card-btn" onclick="train('RIFLE')">🔫 소총수 (인간)<span class="sub">연사·기동 보병</span><span class="cost">보급 80 · 강철 10</span></button>
-            <button class="card-btn" onclick="train('GRENADIER')">💣 척탄병 (인간)<span class="sub">광역 수류탄 투척</span><span class="cost">보급 120 · 강철 25</span></button>
+            <button class="card-btn" onclick="train('RIFLE')">🔫 소총수 (인간)<span class="sub">연사 소총병</span><span class="cost">보급 80 · 강철 10</span></button>
+            <button class="card-btn" onclick="train('GRENADIER')">💣 척탄병 (인간)<span class="sub">광역 수류탄</span><span class="cost">보급 120 · 강철 25</span></button>
             <button class="card-btn" onclick="train('SNIPER')">🎯 저격수 (인간)<span class="sub">초장거리 정밀사격</span><span class="cost">보급 150 · 강철 30</span></button>
-            <button class="card-btn" onclick="train('COMMANDO')">⚡ 돌격대 (인간)<span class="sub">고속·고연사 특수부대</span><span class="cost">보급 170 · 강철 35</span></button>
+            <button class="card-btn" onclick="train('COMMANDO')">⚡ 돌격대 (인간)<span class="sub">고속·초고연사</span><span class="cost">보급 170 · 강철 40</span></button>
           </div>
         `;
       } else if (activeBldTab === 'FACTORY') {
-        title.innerText = '🛡️ 군수공장 — 지상 기계화 병력 생산';
+        title.innerText = '🛡️ 군수공장 — 기계 2종';
         body.innerHTML = `
           <div class="grid-2">
-            <button class="card-btn" onclick="train('TANK')">🚜 중전차 (기계)<span class="sub">중장갑·포탄 스플래시</span><span class="cost">보급 220 · 강철 90</span></button>
-            <button class="card-btn" onclick="train('ARTILLERY')">💥 자주포 (기계)<span class="sub">초장거리 광역 포격</span><span class="cost">보급 260 · 강철 120</span></button>
+            <button class="card-btn" onclick="train('TANK')">🚜 중전차 (기계)<span class="sub">중장갑·포탄 스플래시</span><span class="cost">보급 220 · 강철 95</span></button>
+            <button class="card-btn" onclick="train('ARTILLERY')">💥 자주포 (기계)<span class="sub">초장거리 광역 포격</span><span class="cost">보급 260 · 강철 125</span></button>
           </div>
         `;
       } else if (activeBldTab === 'AIRFIELD') {
-        title.innerText = '✈️ 비행장 — 항공 폭격 전력 생산';
+        title.innerText = '✈️ 비행장 — 항공 기계';
         body.innerHTML = `
           <div class="grid-2">
-            <button class="card-btn" onclick="train('BOMBER')">🛫 전략폭격기 (기계)<span class="sub">고속 비행·대규모 폭격</span><span class="cost">보급 300 · 강철 140</span></button>
+            <button class="card-btn" onclick="train('BOMBER')">🛫 전략폭격기 (기계)<span class="sub">고속 비행·대규모 폭격</span><span class="cost">보급 300 · 강철 150</span></button>
           </div>
         `;
       } else if (activeBldTab === 'RESEARCH') {
-        title.innerText = '🔬 연구소 — 무기·장비 5단계 연구 (총·전차·사거리·공격·방어)';
+        title.innerText = '🔬 연구소 — 5단계 연구';
         const keys = ['GUN', 'TANK', 'RANGE', 'DMG', 'ARMOR'];
         body.innerHTML = `<div class="grid-2">` + keys.map(k => {
           const lv = techs[k] || 0;
@@ -325,7 +346,7 @@
           return `
             <button class="card-btn" onclick="research('${k}')">
               ${m.name} <span style="color:#4ade80;">[Lv.${lv}/5]</span>
-              <span class="sub">${lv >= 5 ? '최대 단계 완료' : '다음 단계 업그레이드'}</span>
+              <span class="sub">${lv >= 5 ? '최대 단계 완료' : '단계 업그레이드'}</span>
               <span class="cost">${lv >= 5 ? 'MAX' : `보급 ${cSup} · 강철 ${cSteel}`}</span>
             </button>
           `;
@@ -393,10 +414,9 @@
           return;
         }
 
-        // 내 건물 클릭 시 해당 건물 고유 인터페이스 자동 전환
         for (const id in gameState.buildings) {
           const b = gameState.buildings[id];
-          if (b.ownerId === myId && Math.hypot(b.x - wx, b.y - wy) < 46) {
+          if (b.ownerId === myId && Math.hypot(b.x - wx, b.y - wy) < 48) {
             openBuildingUI(b.type);
           }
         }
@@ -463,25 +483,24 @@
     window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
 
     function drawRealisticWorld() {
-      // 심해 그라데이션
-      const seaGrad = ctx.createLinearGradient(0, 0, 0, mapH);
-      seaGrad.addColorStop(0, '#092038');
-      seaGrad.addColorStop(0.5, '#0c2d4d');
-      seaGrad.addColorStop(1, '#07192c');
-      ctx.fillStyle = seaGrad;
+      const oceanGrad = ctx.createLinearGradient(0, 0, 0, mapH);
+      oceanGrad.addColorStop(0, '#071b2e');
+      oceanGrad.addColorStop(0.5, '#0b2946');
+      oceanGrad.addColorStop(1, '#061524');
+      ctx.fillStyle = oceanGrad;
       ctx.fillRect(0, 0, mapW, mapH);
 
-      // 위경도선
-      ctx.strokeStyle = 'rgba(186, 230, 253, 0.08)';
+      // 위경도 격자
+      ctx.strokeStyle = 'rgba(147, 197, 253, 0.09)';
       ctx.lineWidth = 1;
       for (let x = 0; x <= mapW; x += 250) {
         ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, mapH); ctx.stroke();
       }
-      for (let y = 0; y <= mapH; y += 240) {
+      for (let y = 0; y <= mapH; y += 250) {
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(mapW, y); ctx.stroke();
       }
 
-      // 연안 얕은 바다 글로우 + 대륙 육지
+      // 대륙 육지 + 해안선 글로우
       WORLD_LANDMASSES.forEach(poly => {
         ctx.save();
         ctx.beginPath();
@@ -491,21 +510,36 @@
         });
         ctx.closePath();
 
-        ctx.shadowColor = 'rgba(56, 189, 248, 0.25)';
-        ctx.shadowBlur = 18;
-        ctx.fillStyle = '#264635';
+        ctx.shadowColor = 'rgba(56, 189, 248, 0.28)';
+        ctx.shadowBlur = 22;
+        ctx.fillStyle = '#254734';
         ctx.fill();
 
         ctx.shadowBlur = 0;
-        ctx.strokeStyle = '#689f7c';
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#68a37e';
+        ctx.lineWidth = 3.5;
         ctx.stroke();
 
-        // 내부 고원/지형 톤
-        ctx.strokeStyle = 'rgba(163, 230, 53, 0.14)';
-        ctx.lineWidth = 10;
+        ctx.strokeStyle = 'rgba(190, 242, 100, 0.14)';
+        ctx.lineWidth = 14;
         ctx.stroke();
         ctx.restore();
+      });
+
+      // 세계 주요 도시 마커
+      WORLD_CITIES.forEach(city => {
+        ctx.beginPath();
+        ctx.arc(city.x, city.y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fill();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(241, 245, 249, 0.75)';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(city.name, city.x, city.y - 9);
       });
     }
 
@@ -513,30 +547,25 @@
       const owner = gameState.players[b.ownerId];
       const color = owner ? owner.color : '#64748b';
       const isHq = b.type === 'HQ';
-      const w = isHq ? 92 : 68;
-      const h = isHq ? 74 : 56;
-      const alpha = b.built ? 1 : 0.62;
+      const w = isHq ? 94 : 70;
+      const h = isHq ? 76 : 58;
 
       ctx.save();
       ctx.translate(b.x, b.y);
-      ctx.globalAlpha = alpha;
+      ctx.globalAlpha = b.built ? 1 : 0.62;
 
-      // 그림자
       ctx.fillStyle = 'rgba(0,0,0,0.5)';
       ctx.fillRect(-w / 2 + 6, -h / 2 + 7, w, h);
 
-      // 외벽
       ctx.fillStyle = '#1e293b';
       ctx.fillRect(-w / 2, -h / 2, w, h);
       ctx.strokeStyle = color;
       ctx.lineWidth = 3;
       ctx.strokeRect(-w / 2, -h / 2, w, h);
 
-      // 지붕
       ctx.fillStyle = color;
       ctx.fillRect(-w / 2 + 8, -h / 2 + 8, w - 16, h - 16);
 
-      // 건물별 고유 구조물 묘사
       if (b.type === 'HQ') {
         ctx.fillStyle = '#0f172a';
         ctx.fillRect(-16, -16, 32, 32);
@@ -544,27 +573,27 @@
         ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.fill();
       } else if (b.type === 'BARRACKS') {
         ctx.fillStyle = '#0f172a';
-        ctx.fillRect(-16, -12, 32, 24);
+        ctx.fillRect(-17, -12, 34, 24);
         ctx.strokeStyle = '#e2e8f0';
         ctx.strokeRect(-12, -8, 24, 16);
       } else if (b.type === 'FACTORY') {
         ctx.fillStyle = '#0f172a';
-        ctx.fillRect(-20, -14, 12, 28);
-        ctx.fillRect(8, -14, 12, 28);
+        ctx.fillRect(-21, -14, 12, 28);
+        ctx.fillRect(9, -14, 12, 28);
         ctx.fillStyle = '#94a3b8';
         ctx.fillRect(-5, -10, 10, 20);
       } else if (b.type === 'AIRFIELD') {
         ctx.fillStyle = '#0f172a';
-        ctx.fillRect(-22, -10, 44, 20);
+        ctx.fillRect(-23, -10, 46, 20);
         ctx.strokeStyle = '#fde047';
         ctx.setLineDash([6, 4]);
         ctx.beginPath(); ctx.moveTo(-18, 0); ctx.lineTo(18, 0); ctx.stroke();
         ctx.setLineDash([]);
       } else if (b.type === 'RESEARCH') {
         ctx.fillStyle = '#0f172a';
-        ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.5;
         ctx.stroke();
       }
 
@@ -574,10 +603,9 @@
       ctx.fillStyle = '#f8fafc';
       ctx.font = 'bold 11px sans-serif';
       ctx.textAlign = 'center';
-      const statusText = b.built ? '' : ` (${Math.round((b.buildProgress || 0) * 100)}%)`;
-      ctx.fillText(`${owner ? owner.nickname : '적'} · ${labelMap[b.type]}${statusText}`, 0, -h / 2 - 10);
+      const progText = b.built ? '' : ` (${Math.round((b.buildProgress || 0) * 100)}%)`;
+      ctx.fillText(`${owner ? owner.nickname : '적'} · ${labelMap[b.type]}${progText}`, 0, -h / 2 - 10);
 
-      // 체력바
       ctx.fillStyle = '#450a0a';
       ctx.fillRect(-w / 2, h / 2 + 5, w, 5);
       ctx.fillStyle = b.built ? '#22c55e' : '#eab308';
@@ -591,13 +619,13 @@
       const color = owner ? owner.color : '#94a3b8';
       const isSelected = selectedIds.has(u.id);
       const kick = (u.recoil || 0) * 6;
-      const stride = Math.sin(u.walkPhase || 0) * 4;
+      const stride = Math.sin(u.walkPhase || 0) * 4.5;
 
       if (isSelected) {
         const rng = UNIT_RANGE_VIEW[u.type] || 140;
         ctx.beginPath();
         ctx.arc(u.x, u.y, rng, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(250, 204, 21, 0.28)';
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.25)';
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
@@ -612,13 +640,11 @@
       ctx.translate(u.x, u.y);
       ctx.rotate(u.angle || 0);
 
-      // 그림자
       ctx.fillStyle = 'rgba(0,0,0,0.38)';
       ctx.beginPath(); ctx.arc(3, 5, 12, 0, Math.PI * 2); ctx.fill();
 
       if (u.type === 'TANK' || u.type === 'ARTILLERY') {
         const isArt = u.type === 'ARTILLERY';
-        // 궤도 + 이동 트레드 애니메이션
         ctx.fillStyle = '#0f172a';
         ctx.fillRect(-16, -14, 32, 5);
         ctx.fillRect(-16, 9, 32, 5);
@@ -627,41 +653,39 @@
           ctx.fillRect(tx, -14, 3, 5);
           ctx.fillRect(tx, 9, 3, 5);
         }
-        // 차체
         ctx.fillStyle = color;
         ctx.fillRect(-13, -9, 26, 18);
-        // 포탑 & 포신
         ctx.fillStyle = '#cbd5e1';
-        const len = isArt ? 26 : 19;
+        const len = isArt ? 27 : 20;
         ctx.fillRect(2 - kick, isArt ? -3.5 : -2.5, len, isArt ? 7 : 5);
         ctx.fillStyle = color;
         ctx.beginPath(); ctx.arc(0, 0, isArt ? 7 : 8, 0, Math.PI * 2); ctx.fill();
+
+        if ((u.muzzleFlash || 0) > 0.1) {
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath(); ctx.arc(len + 4 - kick, 0, isArt ? 8 : 5.5, 0, Math.PI * 2); ctx.fill();
+        }
       } else if (u.type === 'BOMBER') {
-        // 주익 + 꼬리날개
         ctx.fillStyle = '#94a3b8';
-        ctx.fillRect(-6, -22, 12, 44);
-        ctx.fillRect(-18, -11, 6, 22);
-        // 동체
+        ctx.fillRect(-6, -23, 12, 46);
+        ctx.fillRect(-19, -11, 6, 22);
         ctx.fillStyle = color;
         ctx.beginPath();
-        ctx.ellipse(0, 0, 20, 6.5, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, 21, 7, 0, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        // 인간 5종 고유 외형 & 걷기/장전 모션
-        // 양발 교차 걷기 모션
+        // 인간 5종 고유 외형 & 걷기/사격 모션
         ctx.fillStyle = '#1e293b';
-        ctx.beginPath(); ctx.arc(stride, -5, 3.2, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(-stride, 5, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(stride, -5.5, 3.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(-stride, 5.5, 3.3, 0, Math.PI * 2); ctx.fill();
 
-        // 어깨/몸통
         ctx.fillStyle = color;
         ctx.beginPath(); ctx.arc(0, 0, 9.5, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.5; ctx.stroke();
 
-        // 병과별 무기 및 장비 디테일
         if (u.type === 'WORKER') {
           ctx.strokeStyle = '#fbbf24';
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = 2.6;
           ctx.beginPath(); ctx.moveTo(3, 4); ctx.lineTo(14 - kick * 0.5, 4); ctx.stroke();
         } else if (u.type === 'RIFLE') {
           ctx.strokeStyle = '#e2e8f0';
@@ -669,22 +693,20 @@
           ctx.beginPath(); ctx.moveTo(3 - kick, 3.5); ctx.lineTo(15 - kick, 3.5); ctx.stroke();
         } else if (u.type === 'GRENADIER') {
           ctx.fillStyle = '#fb923c';
-          ctx.beginPath(); ctx.arc(10 - kick, 4, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(11 - kick, 4, 4.2, 0, Math.PI * 2); ctx.fill();
         } else if (u.type === 'SNIPER') {
           ctx.strokeStyle = '#f8fafc';
           ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.moveTo(2 - kick, 3.5); ctx.lineTo(22 - kick, 3.5); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(2 - kick, 3.5); ctx.lineTo(23 - kick, 3.5); ctx.stroke();
         } else if (u.type === 'COMMANDO') {
           ctx.strokeStyle = '#f87171';
-          ctx.lineWidth = 2.8;
-          ctx.beginPath(); ctx.moveTo(4 - kick, 3.5); ctx.lineTo(16 - kick, 3.5); ctx.stroke();
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(4 - kick, 3.5); ctx.lineTo(17 - kick, 3.5); ctx.stroke();
         }
 
-        // 머리
         ctx.fillStyle = '#fde68a';
         ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, Math.PI * 2); ctx.fill();
 
-        // 화염 섬광
         if ((u.muzzleFlash || 0) > 0.1) {
           ctx.fillStyle = '#fef08a';
           ctx.beginPath(); ctx.arc(18 - kick, 3.5, 5, 0, Math.PI * 2); ctx.fill();
@@ -695,26 +717,27 @@
 
       // 체력바
       ctx.fillStyle = '#22c55e';
-      ctx.fillRect(u.x - 12, u.y - 21, 24 * Math.max(0, u.hp / u.maxHp), 3);
+      ctx.fillRect(u.x - 12, u.y - 22, 24 * Math.max(0, u.hp / u.maxHp), 3);
 
-      // 장전 중 인디케이터
+      // 장전 게이지 모션 표시
       if ((u.reloadTimer || 0) > 0) {
+        const ratio = Math.max(0, Math.min(1, u.reloadTimer / (u.maxReload || 1)));
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(u.x - 13, u.y - 28, 26, 4);
         ctx.fillStyle = '#facc15';
-        ctx.font = 'bold 9px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('장전중', u.x, u.y - 25);
+        ctx.fillRect(u.x - 13, u.y - 28, 26 * (1 - ratio), 4);
       }
     }
 
     function drawMinimap() {
       mctx.clearRect(0, 0, miniCanvas.width, miniCanvas.height);
-      mctx.fillStyle = '#07192c';
+      mctx.fillStyle = '#061524';
       mctx.fillRect(0, 0, miniCanvas.width, miniCanvas.height);
 
       const sx = miniCanvas.width / mapW;
       const sy = miniCanvas.height / mapH;
 
-      mctx.fillStyle = '#1e3b2b';
+      mctx.fillStyle = '#1f3d2c';
       WORLD_LANDMASSES.forEach(poly => {
         mctx.beginPath();
         poly.forEach(([px, py], idx) => {
@@ -725,7 +748,6 @@
         mctx.fill();
       });
 
-      // 자원 표시
       gameState.resources.forEach(r => {
         if (r.amount <= 0) return;
         mctx.fillStyle = r.kind === 'STEEL' ? '#38bdf8' : '#facc15';
@@ -747,12 +769,11 @@
         if (u.ownerId === myId) {
           mctx.fillStyle = '#4ade80';
           mctx.beginPath();
-          mctx.arc(u.x * sx, u.y * sy, 2.3, 0, Math.PI * 2);
+          mctx.arc(u.x * sx, u.y * sy, 2.4, 0, Math.PI * 2);
           mctx.fill();
         }
       }
 
-      // 카메라 뷰포트 표시
       mctx.strokeStyle = '#f8fafc';
       mctx.lineWidth = 1;
       mctx.strokeRect(cam.x * sx, cam.y * sy, window.innerWidth * sx, window.innerHeight * sy);
@@ -770,7 +791,6 @@
 
       drawRealisticWorld();
 
-      // 자원 노드 (보급품 / 강철)
       gameState.resources.forEach(r => {
         if (r.amount <= 0) return;
         const isSteel = r.kind === 'STEEL';
@@ -785,30 +805,40 @@
         ctx.fillText(`${isSteel ? '강철' : '보급'} ${r.amount}`, r.x, r.y - 20);
       });
 
-      // 건물
       for (const id in gameState.buildings) {
         drawBuilding(gameState.buildings[id]);
       }
 
-      // 지상 유닛
       for (const id in gameState.units) {
         const u = gameState.units[id];
         if (u.type !== 'BOMBER') drawUnit(u);
       }
 
+      // 충격파 이펙트
+      (gameState.shockwaves || []).forEach(sw => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, sw.life / (sw.maxLife || 0.35));
+        ctx.beginPath();
+        ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = sw.color || '#fb923c';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.restore();
+      });
+
       // 투사체
       (gameState.projectiles || []).forEach(p => {
         ctx.save();
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.splash > 0 ? 5.5 : 3.2, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.splash > 0 ? 5.5 : 3.4, 0, Math.PI * 2);
         ctx.fillStyle = p.color || '#fde047';
         ctx.shadowColor = p.color || '#fde047';
-        ctx.shadowBlur = 8;
+        ctx.shadowBlur = 9;
         ctx.fill();
         ctx.restore();
       });
 
-      // 초고화질 파티클
+      // 파티클
       (gameState.particles || []).forEach(pt => {
         ctx.save();
         ctx.globalAlpha = Math.max(0, pt.life / (pt.maxLife || 0.4));
@@ -825,7 +855,7 @@
         if (u.type === 'BOMBER') drawUnit(u);
       }
 
-      // 드래그 박스
+      // 드래그 선택 박스
       if (dragStart && dragEnd) {
         ctx.strokeStyle = '#22c55e';
         ctx.lineWidth = 1.5;
